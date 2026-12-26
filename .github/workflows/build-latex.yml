@@ -1,16 +1,30 @@
 name: Build LaTeX document
+
+# Every branch is compiled. Only main publishes the PDFs, by replacing the
+# orphan/lualatex branch, which gavinsdavies.com downloads the CV from.
+#
+# Third-party actions are pinned to a commit, because a tag or branch can be
+# moved to different code. To update one, change both the commit and the comment.
+
 on:
   push:
     branches-ignore:
       - 'orphan/lualatex'
+
+permissions: {}
+
 jobs:
   build_latex:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Set up Git repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: GitHub Action for Lua LaTeX
-        uses: xu-cheng/latex-action@3.1.0
+        uses: xu-cheng/latex-action@f1ca82cbed861b3534e2997dd584944f55b884ed # 3.1.0
         with:
           root_file: |
             gavinsdavies.tex
@@ -18,17 +32,42 @@ jobs:
             publications.tex
             publications-by-experiment.tex
           latexmk_use_lualatex: true
-      - name: Orphan branch commit
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git checkout --orphan orphan/lualatex
-          git rm -rf .
-          git add -f gavinsdavies.pdf gavinsdavies-cv-only.pdf publications.pdf publications-by-experiment.pdf
-          git -c user.name='GitHub Action' -c user.email='action@github.com' commit -m "Compiled and built pdf version of cv."
-      - name: Push changes
-        if: github.ref == 'refs/heads/main'
-        uses: ad-m/github-push-action@master
+      - name: Keep the PDFs for the publish job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: orphan/lualatex
-          force: true
+          name: pdfs
+          path: |
+            gavinsdavies.pdf
+            gavinsdavies-cv-only.pdf
+            publications.pdf
+            publications-by-experiment.pdf
+          if-no-files-found: error
+          retention-days: 7
+
+  # Separate job, so the LaTeX tooling never runs with write access.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build_latex
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the PDFs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pdfs
+          path: pdfs
+      - name: Replace the orphan/lualatex branch
+        working-directory: pdfs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pdf in gavinsdavies gavinsdavies-cv-only publications publications-by-experiment; do
+            head -c 5 "$pdf.pdf" | grep -q '^%PDF-' || { echo "::error::$pdf.pdf is missing or not a PDF"; exit 1; }
+          done
+          gh auth setup-git
+          git init --quiet --initial-branch=orphan/lualatex
+          git add ./*.pdf
+          git -c user.name='GitHub Action' -c user.email='action@github.com' \
+            commit --quiet -m "Compiled and built pdf version of cv."
+          git push --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" orphan/lualatex

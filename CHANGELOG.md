@@ -14,6 +14,9 @@
 ### Teaching/Student Supervision
 - **Modified:** Jeffrey Kleykamp to Oct. 2026, now in industry; Samantha Reyes to Summer 2026; Chad Byrd to Dec. 2026
 
+### Build workflow
+- **Security:** Replaced the unpinned `ad-m/github-push-action@master` with `git push`, pinned the other actions to commits, and limited write access to a separate publish job that runs only on main
+
 ## 2026-01-18 - Sync from GavinSDaviesCV-Oct25.docx
 
 ### Professional Experience
