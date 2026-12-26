@@ -7,7 +7,8 @@
 
 ### Grants
 - **Moved:** Intensity Frontier Studies renewal from pending to awarded: $2.6M over four years (https://olemiss.edu/news/2026/10/researchers-use-2.6m-grant-to-probe-mysteries-of-universe/index.html)
-- **Modified:** Total awarded from $4,576,992 to $7.18M; total pending from $4,162,950 to $1,086,468
+- **Modified:** Total awarded from $4,576,992 to $7.18M
+- **Removed:** Pending / Under Review list. The NSF EPSCoR FEC proposal and the two DOE Genesis Mission subawards are no longer pending
 - **TODO:** Exact amount and period from the award notice
 
 ### Teaching/Student Supervision
