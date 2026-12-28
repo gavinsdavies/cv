@@ -3,16 +3,17 @@
 ## 2026-12-26 - Update from Gavin
 
 ### Education
-- **Modified:** Ph.D. end date from July 2010 to Sept. 2011, when the degree was awarded
+- **Modified:** Ph.D. dates now read Oct. 2006 - July 2010, awarded Sept. 2011
 
 ### Grants
-- **Moved:** Intensity Frontier Studies renewal from pending to awarded: $2.6M over four years (https://olemiss.edu/news/2026/10/researchers-use-2.6m-grant-to-probe-mysteries-of-universe/index.html)
-- **Modified:** Total awarded from $4,576,992 to $7.18M
+- **Moved:** Intensity Frontier Studies renewal from pending to awarded: DE-SC0026613, $2,650,000, July 2026 to March 2030 (https://olemiss.edu/news/2026/10/researchers-use-2.6m-grant-to-probe-mysteries-of-universe/index.html)
+- **Modified:** Total awarded from $4,576,992 to $7,226,992
+- **Modified:** Previous Intensity Frontier award now ends June 2026 (was March 2026)
 - **Removed:** Pending / Under Review list. The NSF EPSCoR FEC proposal and the two DOE Genesis Mission subawards are no longer pending
-- **TODO:** Exact amount and period from the award notice
 
 ### Teaching/Student Supervision
-- **Modified:** Jeffrey Kleykamp to Oct. 2026, now in industry; Samantha Reyes to Summer 2026; Chad Byrd to Dec. 2026
+- **Modified:** Jeffrey Kleykamp to Oct. 2026, now in industry; Samantha Reyes to Summer 2026; Chad Byrd to Dec. 2026; Suyog Badal from Summer 2024
+- **Added:** Nicklaus Moulton, M.A. Physics, Dec. 2026
 
 ### Build workflow
 - **Security:** Replaced the unpinned `ad-m/github-push-action@master` with `git push`, pinned the other actions to commits, and limited write access to a separate publish job that runs only on main
